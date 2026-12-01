@@ -1,9 +1,8 @@
 FROM php:8.4-fpm-alpine
 
 # System packages and PHP extensions required by the app
-# mbstring bundles oniguruma since PHP 7.4, so no oniguruma package is needed
 RUN apk add --no-cache bash nginx supervisor libpq libzip icu-libs \
-    && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS postgresql-dev libzip-dev icu-dev \
+    && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS postgresql-dev libzip-dev icu-dev oniguruma-dev \
     && docker-php-ext-install pdo_pgsql pdo_mysql mbstring intl zip opcache bcmath \
     && apk del .build-deps
 
