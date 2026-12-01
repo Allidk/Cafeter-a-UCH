@@ -21,5 +21,5 @@ echo "Caching Laravel configuration..."
 php artisan config:cache
 php artisan view:cache
 
-echo "Starting PHP-FPM and Nginx..."
-exec /usr/bin/supervisord -n -c /etc/supervisord.conf
+echo "Starting Laravel server on port 80..."
+exec php artisan serve --host=0.0.0.0 --port=80

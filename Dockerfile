@@ -1,19 +1,15 @@
-FROM php:8.4-fpm-alpine
+FROM php:8.4-cli-alpine
 
 # System packages and PHP extensions required by the app
-RUN apk add --no-cache bash nginx supervisor libpq libzip icu-libs \
+RUN apk add --no-cache libpq libzip icu-libs \
     && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS postgresql-dev libzip-dev icu-dev oniguruma-dev \
     && docker-php-ext-install pdo_pgsql pdo_mysql mbstring intl zip opcache bcmath \
     && apk del .build-deps
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-# PHP, php-fpm, nginx and supervisor configuration
 RUN cp /usr/local/etc/php/php.ini-production /usr/local/etc/php/php.ini
 COPY docker-php.ini /usr/local/etc/php/conf.d/docker-vars.ini
-COPY docker-fpm.conf /usr/local/etc/php-fpm.d/zz-overrides.conf
-COPY docker-nginx.conf /etc/nginx/http.d/default.conf
-COPY docker-supervisor.conf /etc/supervisord.conf
 COPY docker-start.sh /start.sh
 RUN chmod +x /start.sh
 
