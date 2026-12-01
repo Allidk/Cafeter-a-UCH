@@ -1,0 +1,266 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[x-cloak] { display: none !important; }
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-uch-bg font-sans text-uch-text antialiased;
+        overscroll-behavior: none;
+    }
+
+    h1, h2, h3, h4, h5 {
+        @apply font-rubik text-uch-navy;
+    }
+}
+
+@layer components {
+    /* Hero principal del catálogo del cliente */
+    .hero-principal {
+        background: linear-gradient(135deg, #1B3668 0%, #0066B3 60%, #00AEEF 100%);
+    }
+
+    /* Hero con degradado y franjas diagonales UCH */
+    .hero-uch {
+        position: relative;
+        overflow: hidden;
+        border-radius: 18px;
+        color: #FFFFFF;
+        background: linear-gradient(120deg, #1B3668 0%, #0066B3 60%, #00B4A6 100%);
+        box-shadow: 0 10px 25px rgba(0, 102, 179, 0.22);
+    }
+
+    .hero-uch::before {
+        content: "";
+        position: absolute;
+        top: -70px;
+        right: 18%;
+        width: 240px;
+        height: 240px;
+        border-radius: 9999px;
+        background: rgba(0, 174, 239, 0.2);
+        filter: blur(45px);
+        pointer-events: none;
+    }
+
+    .hero-uch::after {
+        content: "";
+        position: absolute;
+        top: -20%;
+        right: -40px;
+        width: 140px;
+        height: 150%;
+        background: linear-gradient(90deg, #00AEEF 0%, #00AEEF 50%, #E63946 50%, #E63946 100%);
+        transform: rotate(18deg);
+        opacity: 0.85;
+        pointer-events: none;
+    }
+
+    /* Entrada escalonada de tarjetas */
+    .card-menu {
+        animation: aparecerTarjeta 0.45s ease-out backwards;
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .card-menu:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 28px rgba(27, 54, 104, 0.14);
+    }
+
+    .pedido-card {
+        animation: aparecerTarjeta 0.45s ease-out backwards;
+        transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .pedido-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 28px rgba(27, 54, 104, 0.14);
+    }
+
+    .img-wrapper img {
+        transition: transform 0.4s ease;
+    }
+
+    .img-wrapper:hover img {
+        transform: scale(1.07);
+    }
+
+    /* Botón coral con pulso suave */
+    .btn-uch-pedir {
+        transition: all 0.2s ease;
+    }
+
+    .btn-uch-pedir:hover {
+        transform: scale(1.04);
+        box-shadow: 0 4px 12px rgba(230, 57, 70, 0.35);
+    }
+
+    .btn-uch-pedir:active {
+        transform: scale(0.95);
+    }
+
+    .btn-filtro-uch {
+        transition: all 0.25s ease;
+    }
+
+    /* Barra lateral colapsada: se expande al pasar el cursor por encima */
+    .sidebar-panel {
+        width: 76px;
+        transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sidebar-label {
+        max-width: 0;
+        margin-left: 0;
+        opacity: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        transition: max-width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+            margin-left 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+    }
+
+    .sidebar-section-title {
+        max-height: 0;
+        margin-bottom: 0;
+        padding-left: 0;
+        padding-right: 0;
+        opacity: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        transition: max-height 280ms cubic-bezier(0.22, 1, 0.36, 1),
+            margin-bottom 280ms ease, padding 280ms ease, opacity 180ms ease;
+    }
+
+    .sidebar-badge {
+        max-width: 0;
+        max-height: 0;
+        margin-left: 0;
+        padding: 0;
+        opacity: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        transition: max-width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+            max-height 280ms ease, margin-left 280ms ease, padding 280ms ease,
+            opacity 180ms ease;
+    }
+
+    .sidebar-link,
+    .sidebar-user,
+    .sidebar-action {
+        justify-content: center;
+    }
+
+    .topbar-operacion {
+        left: 76px;
+        transition: left 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .main-operacion {
+        padding-left: 76px;
+        transition: padding-left 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 1024px) {
+        body:has(.sidebar-panel:hover, .sidebar-panel:focus-within) .sidebar-panel {
+            width: 248px;
+        }
+
+        body:has(.sidebar-panel:hover, .sidebar-panel:focus-within) .sidebar-label {
+            max-width: 220px;
+            margin-left: 12px;
+            opacity: 1;
+        }
+
+        body:has(.sidebar-panel:hover, .sidebar-panel:focus-within) .sidebar-section-title {
+            max-height: 24px;
+            margin-bottom: 8px;
+            padding-left: 8px;
+            padding-right: 8px;
+            opacity: 1;
+        }
+
+        body:has(.sidebar-panel:hover, .sidebar-panel:focus-within) .sidebar-badge {
+            max-width: 40px;
+            max-height: 24px;
+            margin-left: 8px;
+            padding: 2px 8px;
+            opacity: 1;
+        }
+
+        body:has(.sidebar-panel:hover, .sidebar-panel:focus-within) .sidebar-link,
+        body:has(.sidebar-panel:hover, .sidebar-panel:focus-within) .sidebar-user,
+        body:has(.sidebar-panel:hover, .sidebar-panel:focus-within) .sidebar-action {
+            justify-content: flex-start;
+        }
+
+        body:has(.sidebar-panel:hover, .sidebar-panel:focus-within) .topbar-operacion {
+            left: 248px;
+        }
+
+        body:has(.sidebar-panel:hover, .sidebar-panel:focus-within) .main-operacion {
+            padding-left: 248px;
+        }
+    }
+}
+
+@keyframes aparecerTarjeta {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@layer utilities {
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .input-numero-limpio {
+        -moz-appearance: textfield;
+        appearance: textfield;
+    }
+
+    .input-numero-limpio::-webkit-inner-spin-button,
+    .input-numero-limpio::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    body {
+        background: #FFFFFF !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    main {
+        padding: 0 !important;
+    }
+
+    .print-card {
+        border: 1px solid #DCE3EC;
+        box-shadow: none !important;
+    }
+}
